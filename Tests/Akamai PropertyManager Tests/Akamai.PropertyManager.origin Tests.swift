@@ -58,7 +58,7 @@
             #expect(
                 request.headers[.authorization].map(\.text) == [
                     Akamai.EdgeGrid.authorization(
-                        of: .init(method: "POST", host: "akab-example.luna.akamaiapis.net", path: path, content: content),
+                        of: try #require(.init(method: "POST", url: IETF.RFC.`3986`.URI(unchecked: "https://akab-example.luna.akamaiapis.net" + path), content: content)),
                         at: .init(epoch: .seconds(1_395_430_461)),
                         nonce: .init("nonce"),
                         credential: Self.credential
