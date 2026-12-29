@@ -1,6 +1,6 @@
 #if HTTPClient
-    public import Akamai_EdgeGrid
-    import Akamai_EdgeGrid_HTTP_Client
+    public import Akamai_Edge_Grid
+    import Akamai_Edge_Grid_HTTP_Client
     public import Akamai_PropertyManager
     public import HTTP
     public import HTTP_Client

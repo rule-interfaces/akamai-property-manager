@@ -92,8 +92,8 @@ let package = Package(
             name: "Akamai PropertyManager HTTP Client",
             dependencies: [
                 .target(name: "Akamai PropertyManager"),
-                .product(name: "Akamai EdgeGrid", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
-                .product(name: "Akamai EdgeGrid HTTP Client", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Akamai Edge Grid", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Akamai Edge Grid HTTP Client", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP", package: "http", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
@@ -126,7 +126,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "Akamai EdgeGrid", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "Akamai Edge Grid", package: "akamai-edgegrid", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
             ]
