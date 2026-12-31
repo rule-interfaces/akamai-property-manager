@@ -230,7 +230,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String
 
         public init(ifMatch: String) {
@@ -287,7 +287,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String
 
         public init(ifMatch: String) {
@@ -331,7 +331,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitClientipPerPropertyLimit: String?
         public var xLimitClientipPerPropertyRemaining: String?
@@ -367,7 +367,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitClientipPerPropertyLimit: String?
         public var xLimitClientipPerPropertyRemaining: String?
@@ -403,7 +403,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitClientipPerPropertyLimit: String?
         public var xLimitClientipPerPropertyRemaining: String?
@@ -439,7 +439,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply {
-    public struct HeadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct HeadHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
 
         public init(eTag: String? = nil) {

@@ -92,7 +92,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Latest {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Latest.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

@@ -32,10 +32,25 @@ extension Akamai.PropertyManager.Path.Properties {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Request.Create
+        contractId: String,
+        groupId: String,
+        productId: String,
+        propertyName: String,
+        accountSwitchKey: String? = nil,
+        cloneFrom: AkamaiPropertyManagerContracts.API.Properties.Request.Create.CloneFrom? = nil,
+        ruleFormat: String? = nil,
+        useHostnameBucket: Bool? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Properties.Reply.Create {
-        try await self.contract.properties.create(query, request).body
+        try await self.contract.properties.create(
+            AkamaiPropertyManagerContracts.API.Properties.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Properties.Request.Create(
+                productId: productId,
+                propertyName: propertyName,
+                cloneFrom: cloneFrom,
+                ruleFormat: ruleFormat,
+                useHostnameBucket: useHostnameBucket
+            )
+        ).body
     }
 
     public func listReply(
@@ -57,11 +72,26 @@ extension Akamai.PropertyManager.Path.Properties {
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Request.Create
+        contractId: String,
+        groupId: String,
+        productId: String,
+        propertyName: String,
+        accountSwitchKey: String? = nil,
+        cloneFrom: AkamaiPropertyManagerContracts.API.Properties.Request.Create.CloneFrom? = nil,
+        ruleFormat: String? = nil,
+        useHostnameBucket: Bool? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Properties.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Properties.Reply.Create>
     {
-        try await self.contract.properties.create(query, request)
+        try await self.contract.properties.create(
+            AkamaiPropertyManagerContracts.API.Properties.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Properties.Request.Create(
+                productId: productId,
+                propertyName: propertyName,
+                cloneFrom: cloneFrom,
+                ruleFormat: ruleFormat,
+                useHostnameBucket: useHostnameBucket
+            )
+        )
     }
 }

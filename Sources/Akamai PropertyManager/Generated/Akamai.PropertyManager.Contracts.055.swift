@@ -14,18 +14,28 @@ extension Akamai.PropertyManager.Path.Bulk {
 
 extension Akamai.PropertyManager.Path.Bulk.RulesPatchRequests {
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create
+        patchPropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create.PatchPropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Reply.Create {
-        try await self.contract.bulk.rulesPatchRequests.create(query, request).body
+        try await self.contract.bulk.rulesPatchRequests.create(
+            AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create(patchPropertyVersions: patchPropertyVersions)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create
+        patchPropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create.PatchPropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Reply.Create>
     {
-        try await self.contract.bulk.rulesPatchRequests.create(query, request)
+        try await self.contract.bulk.rulesPatchRequests.create(
+            AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.RulesPatchRequests.Request.Create(patchPropertyVersions: patchPropertyVersions)
+        )
     }
 }

@@ -44,11 +44,28 @@ extension Akamai.PropertyManager.Path.Property.Version.Hostnames {
     }
 
     public func update(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateQuery,
-        _ headers: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateHeaders,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.Update
+        ifMatch: String,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        validateHostnames: Bool? = nil,
+        includeCertStatus: Bool? = nil,
+        accountSwitchKey: String? = nil,
+        add: [Akamai.PropertyManager.HostnameAssignment]? = nil,
+        remove: [String]? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.VersionHostnames {
-        try await self.contract.properties.versions.hostnames.update(propertyId: self.propertyId, propertyVersion: self.propertyVersion, query, headers, request).body
+        try await self.contract.properties.versions.hostnames.update(
+            propertyId: self.propertyId,
+            propertyVersion: self.propertyVersion,
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateQuery(
+                contractId: contractId,
+                groupId: groupId,
+                validateHostnames: validateHostnames,
+                includeCertStatus: includeCertStatus,
+                accountSwitchKey: accountSwitchKey
+            ),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateHeaders(ifMatch: ifMatch),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.Update(add: add, remove: remove)
+        ).body
     }
 
     public func listReply(
@@ -82,12 +99,29 @@ extension Akamai.PropertyManager.Path.Property.Version.Hostnames {
     }
 
     public func updateReply(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateQuery,
-        _ headers: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateHeaders,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.Update
+        ifMatch: String,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        validateHostnames: Bool? = nil,
+        includeCertStatus: Bool? = nil,
+        accountSwitchKey: String? = nil,
+        add: [Akamai.PropertyManager.HostnameAssignment]? = nil,
+        remove: [String]? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply.UpdateHeaders, Akamai.PropertyManager.VersionHostnames>
     {
-        try await self.contract.properties.versions.hostnames.update(propertyId: self.propertyId, propertyVersion: self.propertyVersion, query, headers, request)
+        try await self.contract.properties.versions.hostnames.update(
+            propertyId: self.propertyId,
+            propertyVersion: self.propertyVersion,
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateQuery(
+                contractId: contractId,
+                groupId: groupId,
+                validateHostnames: validateHostnames,
+                includeCertStatus: includeCertStatus,
+                accountSwitchKey: accountSwitchKey
+            ),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.UpdateHeaders(ifMatch: ifMatch),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request.Update(add: add, remove: remove)
+        )
     }
 }

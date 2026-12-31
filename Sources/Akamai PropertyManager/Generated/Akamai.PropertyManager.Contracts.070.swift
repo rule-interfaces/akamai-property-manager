@@ -11,10 +11,10 @@ extension Akamai.PropertyManager.Path.Hostnames {
 }
 
 extension Akamai.PropertyManager.Path.Hostnames.CertificateChallenges {
-    public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Hostnames.CertificateChallenges.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Hostnames.CertificateChallenges.Request.Create
-    ) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.CertificateChallenges {
-        try await self.contract.hostnames.certificateChallenges.create(query, request)
+    public func create(cnamesFrom: [String], accountSwitchKey: String? = nil) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.CertificateChallenges {
+        try await self.contract.hostnames.certificateChallenges.create(
+            AkamaiPropertyManagerContracts.API.Hostnames.CertificateChallenges.Request.CreateQuery(accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Hostnames.CertificateChallenges.Request.Create(cnamesFrom: cnamesFrom)
+        )
     }
 }

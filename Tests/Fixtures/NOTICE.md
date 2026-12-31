@@ -1,12 +1,13 @@
 # Notice
 
 `openapi.json` in this folder is Akamai's description of its Property Manager API, copied from
-https://github.com/akamai/akamai-apis at commit `9105c85a088f259eebdfa121fc4c3aaafc69a501` (18 December 2026), where it is
-`apis/papi/v1/openapi.json`. That file was last changed there in commit `2480ec421c4e9874070d43bfd457bb967b7644a9`
-(6 December 2023). It was copied on 28 December 2026.
-It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from that commit. The repository has no NOTICE file.
+https://github.com/akamai/akamai-apis, where it is `apis/papi/v1/openapi.json` on `main`.
+The weekly update (`.github/workflows/update.yml`) copies it again, from the addresses in `source.json`, so the history
+of each file says when its copy was made.
 
-The file was not changed: it is byte-identical to the one at that commit.
+It is licensed under the Apache License 2.0, the text of which is in `LICENSE`, unchanged from `LICENSE` there; the update stops when that text changes. The repository has no NOTICE file.
+
+The file was not changed: it is byte-identical to the one there.
 
 ## Corrections
 

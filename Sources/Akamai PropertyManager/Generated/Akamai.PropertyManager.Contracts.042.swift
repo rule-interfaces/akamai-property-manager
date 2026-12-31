@@ -232,7 +232,7 @@ extension AkamaiPropertyManagerContracts.API.Properties {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xLimitPropertiesPerContractLimit: String?
         public var xLimitPropertiesPerContractRemaining: String?
 
@@ -244,7 +244,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
         public var xLimitPropertiesPerContractLimit: String?
         public var xLimitPropertiesPerContractRemaining: String?

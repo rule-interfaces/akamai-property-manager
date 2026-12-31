@@ -14,18 +14,28 @@ extension Akamai.PropertyManager.Path.Bulk {
 
 extension Akamai.PropertyManager.Path.Bulk.PropertyVersionCreations {
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create
+        createPropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create.CreatePropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Reply.Create {
-        try await self.contract.bulk.propertyVersionCreations.create(query, request).body
+        try await self.contract.bulk.propertyVersionCreations.create(
+            AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create(createPropertyVersions: createPropertyVersions)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create
+        createPropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create.CreatePropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Reply.Create>
     {
-        try await self.contract.bulk.propertyVersionCreations.create(query, request)
+        try await self.contract.bulk.propertyVersionCreations.create(
+            AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.PropertyVersionCreations.Request.Create(createPropertyVersions: createPropertyVersions)
+        )
     }
 }

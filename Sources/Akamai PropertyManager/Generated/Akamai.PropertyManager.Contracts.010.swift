@@ -152,7 +152,7 @@ extension AkamaiPropertyManagerContracts.API.Cpcodes {
 }
 
 extension AkamaiPropertyManagerContracts.API.Cpcodes.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

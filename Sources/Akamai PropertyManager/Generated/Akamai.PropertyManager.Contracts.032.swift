@@ -160,7 +160,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.HostnameActivations {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.HostnameActivations.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var retryAfter: String?
 
         public init(retryAfter: String? = nil) {

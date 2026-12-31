@@ -18,16 +18,28 @@ extension Akamai.PropertyManager.Path.Cpcodes {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Cpcodes.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Cpcodes.Request.Create
+        contractId: String,
+        groupId: String,
+        cpcodeName: String,
+        productId: String,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Cpcodes.Reply.Create {
-        try await self.contract.cpcodes.create(query, request).body
+        try await self.contract.cpcodes.create(
+            AkamaiPropertyManagerContracts.API.Cpcodes.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Cpcodes.Request.Create(cpcodeName: cpcodeName, productId: productId)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Cpcodes.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Cpcodes.Request.Create
+        contractId: String,
+        groupId: String,
+        cpcodeName: String,
+        productId: String,
+        accountSwitchKey: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Cpcodes.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Cpcodes.Reply.Create> {
-        try await self.contract.cpcodes.create(query, request)
+        try await self.contract.cpcodes.create(
+            AkamaiPropertyManagerContracts.API.Cpcodes.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Cpcodes.Request.Create(cpcodeName: cpcodeName, productId: productId)
+        )
     }
 }

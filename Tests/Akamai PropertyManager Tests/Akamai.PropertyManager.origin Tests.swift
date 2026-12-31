@@ -37,8 +37,11 @@
                 over: network
             )
             let reply = try await Akamai.PropertyManager.Path(Akamai.PropertyManager.API(over: client)).properties.create(
-                .init(contractId: "ctr_1", groupId: "grp_2"),
-                .init(productId: "prd_Alta", propertyName: "my.new.property1.com", ruleFormat: "v2018-09-12")
+                contractId: "ctr_1",
+                groupId: "grp_2",
+                productId: "prd_Alta",
+                propertyName: "my.new.property1.com",
+                ruleFormat: "v2018-09-12"
             )
             #expect(reply.propertyLink == "/papi/v1/properties/prp_173137")
             return try #require(await wire.sent.first)

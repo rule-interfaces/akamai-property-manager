@@ -215,7 +215,7 @@ extension AkamaiPropertyManagerContracts.API.Includes {
 }
 
 extension AkamaiPropertyManagerContracts.API.Includes.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
         public var xLimitIncludesPerContractLimit: String?
         public var xLimitIncludesPerContractRemaining: String?

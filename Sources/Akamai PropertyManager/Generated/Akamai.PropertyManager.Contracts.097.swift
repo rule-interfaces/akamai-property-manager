@@ -28,18 +28,32 @@ extension Akamai.PropertyManager.Path.Include.Versions {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Versions.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Versions.Request.Create
+        createFromVersion: Int64,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        createFromVersionEtag: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Includes.Versions.Reply.Create {
-        try await self.contract.includes.versions.create(includeId: self.includeId, query, request).body
+        try await self.contract.includes.versions.create(
+            includeId: self.includeId,
+            AkamaiPropertyManagerContracts.API.Includes.Versions.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Versions.Request.Create(createFromVersion: createFromVersion, createFromVersionEtag: createFromVersionEtag)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Versions.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Versions.Request.Create
+        createFromVersion: Int64,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        createFromVersionEtag: String? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Includes.Versions.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Includes.Versions.Reply.Create>
     {
-        try await self.contract.includes.versions.create(includeId: self.includeId, query, request)
+        try await self.contract.includes.versions.create(
+            includeId: self.includeId,
+            AkamaiPropertyManagerContracts.API.Includes.Versions.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Versions.Request.Create(createFromVersion: createFromVersion, createFromVersionEtag: createFromVersionEtag)
+        )
     }
 }

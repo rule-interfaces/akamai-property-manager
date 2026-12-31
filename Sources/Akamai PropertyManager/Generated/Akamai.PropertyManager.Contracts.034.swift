@@ -170,7 +170,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Hostnames {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Hostnames.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var xLimitDefaultCertsPerContractLimit: String?
         public var xLimitDefaultCertsPerContractRemaining: String?
         public var xLimitHostsPerAccountLimit: String?

@@ -14,18 +14,30 @@ extension Akamai.PropertyManager.Path.Bulk {
 
 extension Akamai.PropertyManager.Path.Bulk.RulesSearchRequests {
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create
+        bulkSearchQuery: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create.BulkSearchQuery,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        propertyType: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create.PropertyType? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Reply.Create {
-        try await self.contract.bulk.rulesSearchRequests.create(query, request).body
+        try await self.contract.bulk.rulesSearchRequests.create(
+            AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create(bulkSearchQuery: bulkSearchQuery, propertyType: propertyType)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create
+        bulkSearchQuery: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create.BulkSearchQuery,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        propertyType: AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create.PropertyType? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Reply.Create>
     {
-        try await self.contract.bulk.rulesSearchRequests.create(query, request)
+        try await self.contract.bulk.rulesSearchRequests.create(
+            AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.RulesSearchRequests.Request.Create(bulkSearchQuery: bulkSearchQuery, propertyType: propertyType)
+        )
     }
 }

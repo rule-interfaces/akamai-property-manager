@@ -22,18 +22,70 @@ extension Akamai.PropertyManager.Path.Include.Activations {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create
+        includeVersion: Int64,
+        network: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create.Network,
+        notifyEmails: [String],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        acknowledgeAllWarnings: Bool? = nil,
+        acknowledgeWarnings: [String]? = nil,
+        activationType: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create.ActivationType? = nil,
+        delayValidations: Bool? = nil,
+        ignoreHttpErrors: Bool? = nil,
+        note: String? = nil,
+        complianceRecord: Akamai.PropertyManager.ComplianceRecord? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Includes.Activations.Reply.Create {
-        try await self.contract.includes.activations.create(includeId: self.includeId, query, request).body
+        try await self.contract.includes.activations.create(
+            includeId: self.includeId,
+            AkamaiPropertyManagerContracts.API.Includes.Activations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create(
+                includeVersion: includeVersion,
+                network: network,
+                notifyEmails: notifyEmails,
+                acknowledgeAllWarnings: acknowledgeAllWarnings,
+                acknowledgeWarnings: acknowledgeWarnings,
+                activationType: activationType,
+                delayValidations: delayValidations,
+                ignoreHttpErrors: ignoreHttpErrors,
+                note: note,
+                complianceRecord: complianceRecord
+            )
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create
+        includeVersion: Int64,
+        network: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create.Network,
+        notifyEmails: [String],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        acknowledgeAllWarnings: Bool? = nil,
+        acknowledgeWarnings: [String]? = nil,
+        activationType: AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create.ActivationType? = nil,
+        delayValidations: Bool? = nil,
+        ignoreHttpErrors: Bool? = nil,
+        note: String? = nil,
+        complianceRecord: Akamai.PropertyManager.ComplianceRecord? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Includes.Activations.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Includes.Activations.Reply.Create>
     {
-        try await self.contract.includes.activations.create(includeId: self.includeId, query, request)
+        try await self.contract.includes.activations.create(
+            includeId: self.includeId,
+            AkamaiPropertyManagerContracts.API.Includes.Activations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Activations.Request.Create(
+                includeVersion: includeVersion,
+                network: network,
+                notifyEmails: notifyEmails,
+                acknowledgeAllWarnings: acknowledgeAllWarnings,
+                acknowledgeWarnings: acknowledgeWarnings,
+                activationType: activationType,
+                delayValidations: delayValidations,
+                ignoreHttpErrors: ignoreHttpErrors,
+                note: note,
+                complianceRecord: complianceRecord
+            )
+        )
     }
 }

@@ -12,9 +12,15 @@ extension Akamai.PropertyManager.Path.Search {
 
 extension Akamai.PropertyManager.Path.Search.FindByValue {
     public func find(
-        _ query: AkamaiPropertyManagerContracts.API.Search.FindByValue.Request.FindQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Search.FindByValue.Request.Find
+        accountSwitchKey: String? = nil,
+        edgeHostname: String? = nil,
+        hostname: String? = nil,
+        includeName: String? = nil,
+        propertyName: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.SearchResults {
-        try await self.contract.search.findByValue.find(query, request)
+        try await self.contract.search.findByValue.find(
+            AkamaiPropertyManagerContracts.API.Search.FindByValue.Request.FindQuery(accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Search.FindByValue.Request.Find(edgeHostname: edgeHostname, hostname: hostname, includeName: includeName, propertyName: propertyName)
+        )
     }
 }

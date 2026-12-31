@@ -25,10 +25,36 @@ extension Akamai.PropertyManager.Path.Edgehostnames {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create
+        contractId: String,
+        groupId: String,
+        domainPrefix: String,
+        domainSuffix: String,
+        ipVersionBehavior: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create.IpVersionBehavior,
+        productId: String,
+        options: String? = nil,
+        accountSwitchKey: String? = nil,
+        certEnrollmentId: Int64? = nil,
+        secure: Bool? = nil,
+        secureNetwork: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create.SecureNetwork? = nil,
+        slotNumber: Int64? = nil,
+        useCases: [Akamai.PropertyManager.UseCase]? = nil,
+        httpsServiceBinding: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Edgehostnames.Reply.Create {
-        try await self.contract.edgehostnames.create(query, request).body
+        try await self.contract.edgehostnames.create(
+            AkamaiPropertyManagerContracts.API.Edgehostnames.Request.CreateQuery(contractId: contractId, groupId: groupId, options: options, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create(
+                domainPrefix: domainPrefix,
+                domainSuffix: domainSuffix,
+                ipVersionBehavior: ipVersionBehavior,
+                productId: productId,
+                certEnrollmentId: certEnrollmentId,
+                secure: secure,
+                secureNetwork: secureNetwork,
+                slotNumber: slotNumber,
+                useCases: useCases,
+                httpsServiceBinding: httpsServiceBinding
+            )
+        ).body
     }
 
     public func listReply(
@@ -43,11 +69,37 @@ extension Akamai.PropertyManager.Path.Edgehostnames {
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create
+        contractId: String,
+        groupId: String,
+        domainPrefix: String,
+        domainSuffix: String,
+        ipVersionBehavior: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create.IpVersionBehavior,
+        productId: String,
+        options: String? = nil,
+        accountSwitchKey: String? = nil,
+        certEnrollmentId: Int64? = nil,
+        secure: Bool? = nil,
+        secureNetwork: AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create.SecureNetwork? = nil,
+        slotNumber: Int64? = nil,
+        useCases: [Akamai.PropertyManager.UseCase]? = nil,
+        httpsServiceBinding: String? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Edgehostnames.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Edgehostnames.Reply.Create>
     {
-        try await self.contract.edgehostnames.create(query, request)
+        try await self.contract.edgehostnames.create(
+            AkamaiPropertyManagerContracts.API.Edgehostnames.Request.CreateQuery(contractId: contractId, groupId: groupId, options: options, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Edgehostnames.Request.Create(
+                domainPrefix: domainPrefix,
+                domainSuffix: domainSuffix,
+                ipVersionBehavior: ipVersionBehavior,
+                productId: productId,
+                certEnrollmentId: certEnrollmentId,
+                secure: secure,
+                secureNetwork: secureNetwork,
+                slotNumber: slotNumber,
+                useCases: useCases,
+                httpsServiceBinding: httpsServiceBinding
+            )
+        )
     }
 }

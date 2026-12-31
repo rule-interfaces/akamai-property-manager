@@ -212,7 +212,7 @@ extension AkamaiPropertyManagerContracts.API.Edgehostnames {
 }
 
 extension AkamaiPropertyManagerContracts.API.Edgehostnames.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xLimitEdgehostnamesPerContractLimit: String?
         public var xLimitEdgehostnamesPerContractRemaining: String?
 
@@ -224,7 +224,7 @@ extension AkamaiPropertyManagerContracts.API.Edgehostnames.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Edgehostnames.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
         public var xLimitEdgehostnamesPerContractLimit: String?
         public var xLimitEdgehostnamesPerContractRemaining: String?

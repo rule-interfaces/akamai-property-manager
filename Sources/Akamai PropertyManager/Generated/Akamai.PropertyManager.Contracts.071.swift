@@ -32,16 +32,34 @@ extension Akamai.PropertyManager.Path.Includes {
     }
 
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Request.Create
+        contractId: String,
+        groupId: String,
+        includeName: String,
+        includeType: AkamaiPropertyManagerContracts.API.Includes.Request.Create.IncludeType,
+        productId: String,
+        accountSwitchKey: String? = nil,
+        cloneFrom: AkamaiPropertyManagerContracts.API.Includes.Request.Create.CloneFrom? = nil,
+        ruleFormat: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Includes.Reply.Create {
-        try await self.contract.includes.create(query, request).body
+        try await self.contract.includes.create(
+            AkamaiPropertyManagerContracts.API.Includes.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Request.Create(includeName: includeName, includeType: includeType, productId: productId, cloneFrom: cloneFrom, ruleFormat: ruleFormat)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Includes.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Includes.Request.Create
+        contractId: String,
+        groupId: String,
+        includeName: String,
+        includeType: AkamaiPropertyManagerContracts.API.Includes.Request.Create.IncludeType,
+        productId: String,
+        accountSwitchKey: String? = nil,
+        cloneFrom: AkamaiPropertyManagerContracts.API.Includes.Request.Create.CloneFrom? = nil,
+        ruleFormat: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Includes.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Includes.Reply.Create> {
-        try await self.contract.includes.create(query, request)
+        try await self.contract.includes.create(
+            AkamaiPropertyManagerContracts.API.Includes.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Includes.Request.Create(includeName: includeName, includeType: includeType, productId: productId, cloneFrom: cloneFrom, ruleFormat: ruleFormat)
+        )
     }
 }

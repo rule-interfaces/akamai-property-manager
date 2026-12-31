@@ -36,11 +36,30 @@ extension Akamai.PropertyManager.Path.Property.Version.Rules {
     }
 
     public func replace(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery,
-        _ headers: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceHeaders,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.Replace
+        rules: Akamai.PropertyManager.Rule,
+        ifMatch: String,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        validateRules: Bool? = nil,
+        validateMode: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery.ValidateMode? = nil,
+        dryRun: Bool? = nil,
+        accountSwitchKey: String? = nil,
+        comments: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.PropertyRules {
-        try await self.contract.properties.versions.rules.replace(propertyId: self.propertyId, propertyVersion: self.propertyVersion, query, headers, request).body
+        try await self.contract.properties.versions.rules.replace(
+            propertyId: self.propertyId,
+            propertyVersion: self.propertyVersion,
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery(
+                contractId: contractId,
+                groupId: groupId,
+                validateRules: validateRules,
+                validateMode: validateMode,
+                dryRun: dryRun,
+                accountSwitchKey: accountSwitchKey
+            ),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceHeaders(ifMatch: ifMatch),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.Replace(rules: rules, comments: comments)
+        ).body
     }
 
     public func update(
@@ -92,11 +111,30 @@ extension Akamai.PropertyManager.Path.Property.Version.Rules {
     }
 
     public func replaceReply(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery,
-        _ headers: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceHeaders,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.Replace
+        rules: Akamai.PropertyManager.Rule,
+        ifMatch: String,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        validateRules: Bool? = nil,
+        validateMode: AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery.ValidateMode? = nil,
+        dryRun: Bool? = nil,
+        accountSwitchKey: String? = nil,
+        comments: String? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Reply.ReplaceHeaders, Akamai.PropertyManager.PropertyRules> {
-        try await self.contract.properties.versions.rules.replace(propertyId: self.propertyId, propertyVersion: self.propertyVersion, query, headers, request)
+        try await self.contract.properties.versions.rules.replace(
+            propertyId: self.propertyId,
+            propertyVersion: self.propertyVersion,
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceQuery(
+                contractId: contractId,
+                groupId: groupId,
+                validateRules: validateRules,
+                validateMode: validateMode,
+                dryRun: dryRun,
+                accountSwitchKey: accountSwitchKey
+            ),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.ReplaceHeaders(ifMatch: ifMatch),
+            AkamaiPropertyManagerContracts.API.Properties.Versions.Rules.Request.Replace(rules: rules, comments: comments)
+        )
     }
 
     public func updateReply(

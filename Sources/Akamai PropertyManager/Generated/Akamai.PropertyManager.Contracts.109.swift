@@ -44,16 +44,36 @@ extension Akamai.PropertyManager.Path.Property.Hostnames {
     }
 
     public func update(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.UpdateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update
+        network: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update.Network,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        add: [AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update.Add]? = nil,
+        note: String? = nil,
+        notifyEmails: [String]? = nil,
+        remove: [String]? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> Akamai.PropertyManager.HostnameBucketChange {
-        try await self.contract.properties.hostnames.update(propertyId: self.propertyId, query, request).body
+        try await self.contract.properties.hostnames.update(
+            propertyId: self.propertyId,
+            AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.UpdateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update(network: network, add: add, note: note, notifyEmails: notifyEmails, remove: remove)
+        ).body
     }
 
     public func updateReply(
-        _ query: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.UpdateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update
+        network: AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update.Network,
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        add: [AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update.Add]? = nil,
+        note: String? = nil,
+        notifyEmails: [String]? = nil,
+        remove: [String]? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Properties.Hostnames.Reply.UpdateHeaders, Akamai.PropertyManager.HostnameBucketChange> {
-        try await self.contract.properties.hostnames.update(propertyId: self.propertyId, query, request)
+        try await self.contract.properties.hostnames.update(
+            propertyId: self.propertyId,
+            AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.UpdateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Properties.Hostnames.Request.Update(network: network, add: add, note: note, notifyEmails: notifyEmails, remove: remove)
+        )
     }
 }

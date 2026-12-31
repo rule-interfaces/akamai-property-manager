@@ -193,7 +193,7 @@ extension AkamaiPropertyManagerContracts.API.Includes.Versions {
 }
 
 extension AkamaiPropertyManagerContracts.API.Includes.Versions.Reply {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
@@ -215,7 +215,7 @@ extension AkamaiPropertyManagerContracts.API.Includes.Versions.Reply {
 }
 
 extension AkamaiPropertyManagerContracts.API.Includes.Versions.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
 
         public init(eTag: String? = nil) {

@@ -195,7 +195,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reque
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String
 
         public init(ifMatch: String) {
@@ -229,7 +229,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reque
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var ifMatch: String
 
         public init(ifMatch: String) {
@@ -256,7 +256,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames {
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitHostsPerPropertyLimit: String?
         public var xLimitHostsPerPropertyRemaining: String?
@@ -270,7 +270,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitDefaultCertsPerContractLimit: String?
         public var xLimitDefaultCertsPerContractRemaining: String?
@@ -294,7 +294,7 @@ extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply
 }
 
 extension AkamaiPropertyManagerContracts.API.Properties.Versions.Hostnames.Reply {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UpdateHeaders: Hashable, HTTP.Header.Record {
         public var eTag: String?
         public var xLimitDefaultCertsPerContractLimit: String?
         public var xLimitDefaultCertsPerContractRemaining: String?

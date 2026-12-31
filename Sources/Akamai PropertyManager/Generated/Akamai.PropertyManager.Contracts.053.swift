@@ -14,18 +14,30 @@ extension Akamai.PropertyManager.Path.Bulk {
 
 extension Akamai.PropertyManager.Path.Bulk.Activations {
     public func create(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create
+        activatePropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create.ActivatePropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        defaultActivationSettings: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create.DefaultActivationSettings? = nil
     ) async throws(Akamai.PropertyManager.Failure) -> AkamaiPropertyManagerContracts.API.Bulk.Activations.Reply.Create {
-        try await self.contract.bulk.activations.create(query, request).body
+        try await self.contract.bulk.activations.create(
+            AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create(activatePropertyVersions: activatePropertyVersions, defaultActivationSettings: defaultActivationSettings)
+        ).body
     }
 
     public func createReply(
-        _ query: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.CreateQuery,
-        _ request: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create
+        activatePropertyVersions: [AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create.ActivatePropertyVersions],
+        contractId: String? = nil,
+        groupId: String? = nil,
+        accountSwitchKey: String? = nil,
+        defaultActivationSettings: AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create.DefaultActivationSettings? = nil
     ) async throws(Akamai.PropertyManager.Failure)
         -> HTTP.Reply.Message<AkamaiPropertyManagerContracts.API.Bulk.Activations.Reply.CreateHeaders, AkamaiPropertyManagerContracts.API.Bulk.Activations.Reply.Create>
     {
-        try await self.contract.bulk.activations.create(query, request)
+        try await self.contract.bulk.activations.create(
+            AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.CreateQuery(contractId: contractId, groupId: groupId, accountSwitchKey: accountSwitchKey),
+            AkamaiPropertyManagerContracts.API.Bulk.Activations.Request.Create(activatePropertyVersions: activatePropertyVersions, defaultActivationSettings: defaultActivationSettings)
+        )
     }
 }
