@@ -200,4 +200,21 @@ extension `Akamai.PropertyManager.API Tests` {
             _ = try await Self.answering(.badGateway, "Bad Gateway").groups.list()
         }
     }
+
+    @Test
+    func `a transport that fails gives unreachable`() async {
+        struct Offline: Swift.Error {}
+        let api = Akamai.PropertyManager.API(sending: { _ async throws(Offline) -> HTTP.Router.Response in throw Offline() })
+
+        await #expect(throws: Akamai.PropertyManager.Failure.unreachable) {
+            _ = try await Akamai.PropertyManager.Path(api).property("prp_173136").delete()
+        }
+    }
+
+    @Test
+    func `a reply that cannot be read gives unreadable`() async {
+        await #expect(throws: Akamai.PropertyManager.Failure.unreadable) {
+            _ = try await Self.answering(.ok, "Bad Gateway").property("prp_173136").delete()
+        }
+    }
 }
