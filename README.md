@@ -39,6 +39,12 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 `.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
+## Start
+
+The generated code follows Akamai's own Go client where the description differs from it, or leaves something open: the rules nested in a rule tree have their type, and `Tests/Fixtures/NOTICE.md` lists every correction with its source. `swift run --traits Generator "Akamai PropertyManager Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
+Every request is signed with EdgeGrid, by [akamai-edgegrid](https://github.com/rule-codes/akamai-edgegrid), and says whether identifiers carry their prefixes (`PAPI-Use-Prefixes`): `Akamai.PropertyManager.client(at:credential:prefixes:now:nonce:over:)` does both.
+
 ## Products
 
 - `Akamai PropertyManager` (library)
@@ -285,7 +291,3 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Notice
 
 `Tests/Fixtures/openapi.json` is Akamai's own description, 81 operations, copied unchanged from [akamai/akamai-apis](https://github.com/akamai/akamai-apis/blob/9105c85a088f259eebdfa121fc4c3aaafc69a501/apis/papi/v1/openapi.json). It keeps its own licence, the Apache License 2.0 in `Tests/Fixtures/LICENSE`; the licences of this package cover only what we add. This package is independent of Akamai, which neither makes nor endorses it.
-
-The generated code follows Akamai's own Go client where the description differs from it, or leaves something open: the rules nested in a rule tree have their type, and `Tests/Fixtures/NOTICE.md` lists every correction with its source. `swift run --traits Generator "Akamai PropertyManager Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
-
-Every request is signed with EdgeGrid, by [akamai-edgegrid](https://github.com/rule-codes/akamai-edgegrid), and says whether identifiers carry their prefixes (`PAPI-Use-Prefixes`): `Akamai.PropertyManager.client(at:credential:prefixes:now:nonce:over:)` does both.
