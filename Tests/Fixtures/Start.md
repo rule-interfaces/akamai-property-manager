@@ -1,0 +1,3 @@
+The generated code follows Akamai's own Go client where the description differs from it, or leaves something open: the rules nested in a rule tree have their type, and `Tests/Fixtures/NOTICE.md` lists every correction with its source. `swift run --traits Generator "Akamai PropertyManager Generator" generate` writes the code again, and `coverage` in the place of `generate` lists what is missing.
+
+Every request is signed with EdgeGrid, by [akamai-edgegrid](https://github.com/rule-codes/akamai-edgegrid), and says whether identifiers carry their prefixes (`PAPI-Use-Prefixes`): `Akamai.PropertyManager.client(at:credential:prefixes:now:nonce:over:)` does both.
